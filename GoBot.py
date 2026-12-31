@@ -2509,6 +2509,8 @@ class DailyVoteManager:
                         _write_manager_state(st)
 
                     await asyncio.sleep(30)
+                else:
+                    await asyncio.sleep(min(30, max(1, int((due - now).total_seconds()))))
 
             except Exception as e:
                 st = self.weekly.state
